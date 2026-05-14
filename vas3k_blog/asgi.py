@@ -13,4 +13,10 @@ from django.core.asgi import get_asgi_application
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "vas3k_blog.settings")
 
-application = get_asgi_application()
+from django.conf import settings
+
+if settings.DEBUG:
+    from django.contrib.staticfiles.handlers import ASGIStaticFilesHandler
+    application = ASGIStaticFilesHandler(get_asgi_application())
+else:
+    application = get_asgi_application()
